@@ -1,0 +1,537 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AgroForte | Futuro Sustentável</title>
+
+  <!-- Fonte -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f4fff4;
+      overflow-x:hidden;
+      color:#1d3b1d;
+    }
+
+    /* MENU */
+
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:1000;
+      transition:0.4s;
+    }
+
+    nav.ativo{
+      background:#0d2f14;
+      box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    .logo{
+      color:white;
+      font-size:30px;
+      font-weight:700;
+    }
+
+    .menu{
+      display:flex;
+      gap:30px;
+    }
+
+    .menu a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .menu a:hover{
+      color:#8cff98;
+    }
+
+    /* HERO */
+
+    .hero{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+      url('https://images.unsplash.com/photo-1506744038136-46273834b3fb');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:white;
+      padding:20px;
+    }
+
+    .hero-content{
+      animation:aparecer 2s ease;
+    }
+
+    .hero h1{
+      font-size:70px;
+      margin-bottom:20px;
+      text-shadow:0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .hero p{
+      font-size:24px;
+      max-width:900px;
+      margin:auto;
+      line-height:1.6;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:35px;
+      padding:16px 40px;
+      background:#3ddc57;
+      color:white;
+      text-decoration:none;
+      border-radius:50px;
+      font-size:18px;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(61,220,87,0.6);
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      background:#2bb846;
+    }
+
+    /* SEÇÕES */
+
+    section{
+      padding:100px 10%;
+    }
+
+    .titulo{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .titulo h2{
+      font-size:45px;
+      color:#1b5e20;
+      margin-bottom:10px;
+    }
+
+    .titulo p{
+      color:#555;
+      font-size:18px;
+    }
+
+    /* CARDS */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      transition:0.5s;
+      box-shadow:0 10px 30px rgba(0,0,0,0.1);
+      position:relative;
+    }
+
+    .card:hover{
+      transform:translateY(-15px);
+      box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    .card img{
+      width:100%;
+      height:230px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card h3{
+      color:#1b5e20;
+      margin-bottom:15px;
+      font-size:25px;
+    }
+
+    .card p{
+      color:#555;
+      line-height:1.7;
+    }
+
+    /* PARALLAX */
+
+    .parallax{
+      height:450px;
+      background:
+      linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+      url('https://images.unsplash.com/photo-1464226184884-fa280b87c399');
+      background-attachment:fixed;
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:white;
+      padding:30px;
+    }
+
+    .parallax h2{
+      font-size:55px;
+      max-width:900px;
+      text-shadow:0 0 20px rgba(0,0,0,0.6);
+    }
+
+    /* CONTADOR */
+
+    .contador{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:30px;
+      text-align:center;
+      margin-top:50px;
+    }
+
+    .numero{
+      background:#1b5e20;
+      color:white;
+      padding:40px;
+      border-radius:20px;
+      transition:0.4s;
+    }
+
+    .numero:hover{
+      transform:scale(1.05);
+      background:#2e7d32;
+    }
+
+    .numero h3{
+      font-size:50px;
+    }
+
+    .numero p{
+      margin-top:10px;
+      font-size:18px;
+    }
+
+    /* BOTÃO */
+
+    .acao{
+      text-align:center;
+    }
+
+    .acao button{
+      padding:18px 40px;
+      border:none;
+      border-radius:50px;
+      background:#2e7d32;
+      color:white;
+      font-size:20px;
+      cursor:pointer;
+      transition:0.4s;
+    }
+
+    .acao button:hover{
+      background:#145214;
+      transform:scale(1.08);
+    }
+
+    #mensagem{
+      margin-top:30px;
+      font-size:26px;
+      color:#1b5e20;
+      font-weight:600;
+      animation:piscar 2s infinite;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#0d2f14;
+      color:white;
+      text-align:center;
+      padding:40px 20px;
+    }
+
+    /* ANIMAÇÕES */
+
+    @keyframes aparecer{
+      from{
+        opacity:0;
+        transform:translateY(50px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes piscar{
+      0%{opacity:1;}
+      50%{opacity:0.5;}
+      100%{opacity:1;}
+    }
+
+    /* RESPONSIVO */
+
+    @media(max-width:900px){
+
+      .hero h1{
+        font-size:45px;
+      }
+
+      .hero p{
+        font-size:18px;
+      }
+
+      .parallax h2{
+        font-size:35px;
+      }
+
+      .menu{
+        display:none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- MENU -->
+
+  <nav id="navbar">
+    <div class="logo">🌱 AgroForte</div>
+
+    <div class="menu">
+      <a href="#sobre">Sobre</a>
+      <a href="#sustentabilidade">Sustentabilidade</a>
+      <a href="#impacto">Impacto</a>
+      <a href="#acao">Participar</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+      <h1>AgroForte</h1>
+
+      <p>
+        Futuro Sustentável: equilíbrio entre produção e meio ambiente.
+        O campo alimenta o mundo e a natureza protege a vida.
+      </p>
+
+      <a href="#sobre" class="btn">Explorar</a>
+    </div>
+
+  </section>
+
+  <!-- SOBRE -->
+
+  <section id="sobre">
+
+    <div class="titulo">
+      <h2>🌎 Um Futuro Melhor</h2>
+
+      <p>
+        Produzir alimentos com responsabilidade ambiental é o caminho para um planeta mais saudável.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6">
+
+        <div class="card-content">
+          <h3>🌱 Agricultura Sustentável</h3>
+
+          <p>
+            Técnicas modernas ajudam a produzir mais alimentos utilizando menos recursos naturais.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027">
+
+        <div class="card-content">
+          <h3>🐾 Preservação da Natureza</h3>
+
+          <p>
+            Florestas, rios e animais precisam ser protegidos para manter o equilíbrio ambiental.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1492496913980-501348b61469">
+
+        <div class="card-content">
+          <h3>🚜 Tecnologia no Campo</h3>
+
+          <p>
+            Inovação e ciência tornam o agronegócio mais eficiente e sustentável.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PARALLAX -->
+
+  <div class="parallax">
+    <h2>
+      “Cuidar da terra hoje é garantir alimento e vida amanhã.”
+    </h2>
+  </div>
+
+  <!-- IMPACTO -->
+
+  <section id="impacto">
+
+    <div class="titulo">
+      <h2>📊 Impacto Positivo</h2>
+
+      <p>
+        Pequenas ações geram grandes mudanças para o futuro do planeta.
+      </p>
+    </div>
+
+    <div class="contador">
+
+      <div class="numero">
+        <h3 id="n1">0</h3>
+        <p>Árvores Preservadas</p>
+      </div>
+
+      <div class="numero">
+        <h3 id="n2">0</h3>
+        <p>Fazendas Sustentáveis</p>
+      </div>
+
+      <div class="numero">
+        <h3 id="n3">0</h3>
+        <p>Toneladas Produzidas</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- AÇÃO -->
+
+  <section id="acao">
+
+    <div class="titulo">
+      <h2>💚 Faça Parte</h2>
+
+      <p>
+        Juntos podemos transformar o futuro do campo e da natureza.
+      </p>
+    </div>
+
+    <div class="acao">
+      <button onclick="mostrarMensagem()">
+        Apoiar o Agro Sustentável
+      </button>
+
+      <div id="mensagem"></div>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <h3>🌱 AgroForte 2026</h3>
+
+    <p>
+      Projeto Agrinho — Futuro Sustentável: equilíbrio entre produção e meio ambiente.
+    </p>
+  </footer>
+
+  <script>
+
+    // MENU EFEITO
+
+    window.addEventListener("scroll", function(){
+
+      let nav = document.getElementById("navbar");
+
+      nav.classList.toggle("ativo", window.scrollY > 50);
+
+    });
+
+    // BOTÃO
+
+    function mostrarMensagem(){
+
+      document.getElementById("mensagem").innerHTML =
+      "🌍 Você faz parte da construção de um mundo mais sustentável!";
+
+    }
+
+    // CONTADOR ANIMADO
+
+    function animarNumero(id, limite){
+
+      let numero = 0;
+
+      let intervalo = setInterval(() => {
+
+        numero++;
+
+        document.getElementById(id).innerHTML = numero;
+
+        if(numero >= limite){
+
+          clearInterval(intervalo);
+
+        }
+
+      }, 20);
+
+    }
+
+    animarNumero("n1", 150);
+    animarNumero("n2", 85);
+    animarNumero("n3", 300);
+
+  </script>
+
+</body>
+</html>
+```
+
